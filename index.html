@@ -12,7 +12,7 @@
 <style>
   :root{
     --bg:#ffffff; --surface:#ffffff; --imgbg:#f5f5f3; --panel:#f7f7f5;
-    --hero:#fffbe9; --topbar:#fff3d1;
+    --hero:#fffbe9;
     --ink:#191919; --muted:#767676; --price:#8a8a8a;
     --line:#ececec; --black:#1d1d1b;
     --shadow:0 16px 40px rgba(0,0,0,.14);
@@ -21,7 +21,7 @@
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#141414; --surface:#1c1c1c; --imgbg:#242424; --panel:#202020;
-      --hero:#211d13; --topbar:#2b2413;
+      --hero:#211d13;
       --ink:#f2f2f0; --muted:#a9a9a4; --price:#9a9a95;
       --line:#2e2e2e; --black:#f2f2f0;
       --shadow:0 16px 40px rgba(0,0,0,.5);
@@ -38,9 +38,6 @@
   button{font-family:inherit;cursor:pointer}
   .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
   @media (max-width:640px){ .wrap{padding:0 16px} }
-
-  /* Top announcement bar — Hingees style */
-  .topbar{background:var(--topbar);color:var(--ink);text-align:center;font-size:.78rem;font-weight:500;letter-spacing:.02em;padding:9px 16px}
 
   /* Header — clean white, minimal */
   header.site{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -139,7 +136,7 @@
   th{font-weight:500;color:var(--muted);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
 
   footer{margin-top:56px;background:var(--panel);padding:38px 0 80px;color:var(--muted);font-size:.9rem}
-  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+  footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   @media (max-width:700px){ footer .cols{grid-template-columns:1fr} }
   footer b{color:var(--ink);font-weight:500}
   footer a{display:inline-block;padding:4px 0;color:var(--muted);text-decoration:none}
@@ -187,8 +184,6 @@
 </style>
 </head>
 <body>
-<div class="topbar">New pieces now in — unisex ready-to-wear for men &amp; women</div>
-
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#top">s.jluxeadornment<small>Luxe adornment · Unisex ready to wear</small></a>
@@ -198,7 +193,7 @@
       <a href="#size-guide">Size guide</a>
       <a href="#about">About</a>
     </nav>
-    <button class="bagbtn" id="openBag" aria-haspopup="dialog">Bag <span class="count" id="bagCount">0</span></button>
+    <button class="bagbtn" id="openBag" aria-haspopup="dialog">Cart <span class="count" id="bagCount">0</span></button>
   </div>
 </header>
 
@@ -328,11 +323,6 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <b>s.jluxeadornment</b><br />
-      Unisex ready-to-wear for men &amp; women.<br />
-      Now in: Joggers — ₦12,500.00 · Plain Tees — ₦5,500.00 · Jort Joggers — ₦8,500.00 · Linen Pants — ₦13,000.00 · Stripe Pants — ₦13,000.00 · Linen Two Piece — ₦18,000.00. This page will be updated with more clothes as they are sent in.
-    </div>
-    <div>
       <b>Shop</b><br />
       <a href="#shop">The shop</a><br />
       <a href="#categories">Categories</a>
@@ -368,23 +358,23 @@
         <button id="qPlus" aria-label="Increase quantity">+</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-black" id="mAdd" style="border:0">Add to bag</button>
+        <button class="btn btn-black" id="mAdd" style="border:0">Add to cart</button>
       </div>
       <p class="note" id="mCare" style="color:var(--muted);font-size:.86rem;margin-top:14px"></p>
     </div>
   </div>
 </div>
 
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" hidden>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
   <header>
-    <h3>Your bag</h3>
-    <button class="close-x" id="drawerClose" style="position:static" aria-label="Close bag">×</button>
+    <h3>Your cart</h3>
+    <button class="close-x" id="drawerClose" style="position:static" aria-label="Close cart">×</button>
   </header>
   <div class="items" id="bagItems"></div>
   <div class="foot">
     <div class="total"><span>Total</span><span id="bagTotal">₦0.00</span></div>
     <p class="note" id="bagNote"></p>
-    <p class="note">Your S.jluxeadornment bag is for planning your look. Checkout details will be added with the new collection.</p>
+    <p class="note">Your S.jluxeadornment cart is for planning your look. Checkout details will be added with the new collection.</p>
   </div>
 </aside>
 
@@ -509,7 +499,7 @@ function render(){
       + '<div class="meta"><span class="dots">'+dotsHTML(p.colors)+'</span></div>'
       + '<div class="meta"><span>'+p.colorName+'</span></div>'
       + '<div class="meta"><span>XS–3XL · UK 6–22 · '+p.cat+'</span></div>'
-      + '<div class="card-actions"><button class="view" data-view="'+p.id+'">Quick view</button><button class="add" data-add="'+p.id+'">Add to bag</button></div>'
+      + '<div class="card-actions"><button class="view" data-view="'+p.id+'">Quick view</button><button class="add" data-add="'+p.id+'">Cart</button></div>'
       + '</div></article>';
   }).join("");
   document.getElementById("empty").hidden = list.length>0;
@@ -532,7 +522,7 @@ function bagCountTotal(){ return bag.reduce(function(s,l){ return s+l.qty; },0);
 function renderBag(){
   document.getElementById("bagCount").textContent = bagCountTotal();
   var box = document.getElementById("bagItems");
-  if(!bag.length){ box.innerHTML = '<p style="color:var(--muted)">Your bag is empty. Add a piece from the shop to save it here with size and price.</p>'; }
+  if(!bag.length){ box.innerHTML = '<p style="color:var(--muted)">Your cart is empty. Add a piece from the shop to save it here with size and price.</p>'; }
   else{
     box.innerHTML = bag.map(function(l, idx){
       var p = PRODUCTS.filter(function(x){return x.id===l.id;})[0];
